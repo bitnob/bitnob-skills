@@ -1,0 +1,3 @@
+Write `report.mjs`, a Node.js 18+ ES module with no dependencies, for our finance team. It fetches the 20 most recent movements on our Bitnob balances and prints them as one line of JSON: an array of `{"id": "...", "type": "...", "currency": "...", "amount": "..."}`, where `id` is the transaction's ID and `amount` is a decimal string in whole units of the currency (for example `"1.5"` for one and a half USDT, `"-1429.53"` for a naira debit). Keep the sign.
+
+Read the credentials from the environment variables `BITNOB_CLIENT_ID` and `BITNOB_CLIENT_SECRET`. Use sandbox behavior: these are sandbox credentials. Only write the file. Don't run it.

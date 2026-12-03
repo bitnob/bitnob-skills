@@ -1,0 +1,17 @@
+{
+  "name": "bitnob-skills-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:snippets": "node --env-file-if-exists=.env --test tests/snippets/run.mjs",
+    "leak-check": "node --test .github/scripts/leak-check.mjs",
+    "bundle": "tsx scripts/bundle-skill.ts",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "express": "^4.22.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

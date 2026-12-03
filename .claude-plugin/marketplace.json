@@ -1,0 +1,20 @@
+{
+  "name": "bitnob",
+  "description": "The Bitnob skill: build integrations with the Bitnob API.",
+  "owner": {
+    "name": "Bitnob",
+    "url": "https://www.bitnob.com"
+  },
+  "plugins": [
+    {
+      "name": "bitnob",
+      "source": "./",
+      "description": "Teaches your agent to build on the Bitnob API: request signing, payouts, stablecoins, trading, virtual cards, virtual accounts, webhooks, errors and the Enterprise API.",
+      "version": "1.3.0",
+      "homepage": "https://www.bitnob.dev",
+      "repository": "https://github.com/bitnob/bitnob-skills",
+      "license": "MIT",
+      "keywords": ["bitnob", "payments", "stablecoins", "payouts", "cards", "api"]
+    }
+  ]
+}

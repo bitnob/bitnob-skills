@@ -1,0 +1,71 @@
+name: Sandbox smoke test
+
+# Bitnob API keys only accept requests from allowlisted IP addresses, and
+# GitHub-hosted runners don't have a fixed one. Sandbox jobs run only when the
+# SANDBOX_RUNNER repository variable names a runner label whose IP is on the
+# key's allowlist. Until then they're skipped: run them locally (see README).
+#
+# Secrets aren't passed to pull requests from forks, so these jobs only run on
+# pushes, branches in this repo, a nightly schedule and manual runs.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  whoami:
+    name: Sandbox whoami
+    if: vars.SANDBOX_RUNNER != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ${{ vars.SANDBOX_RUNNER }}
+    timeout-minutes: 5
+    environment: sandbox
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: node evals/lib/sandbox.mjs
+        env:
+          BITNOB_CLIENT_ID: ${{ secrets.BITNOB_SANDBOX_CLIENT_ID }}
+          BITNOB_CLIENT_SECRET: ${{ secrets.BITNOB_SANDBOX_CLIENT_SECRET }}
+
+  snippets:
+    name: Reference file snippets
+    needs: whoami
+    runs-on: ${{ vars.SANDBOX_RUNNER }}
+    timeout-minutes: 10
+    environment: sandbox
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+      - run: pip install requests
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: stable
+          cache: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: "8.3"
+          extensions: curl
+          tools: none
+      - run: npm ci
+      - run: node --test tests/snippets/run.mjs
+        env:
+          BITNOB_CLIENT_ID: ${{ secrets.BITNOB_SANDBOX_CLIENT_ID }}
+          BITNOB_CLIENT_SECRET: ${{ secrets.BITNOB_SANDBOX_CLIENT_SECRET }}
