@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bitnob": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/bitnob-mcp.js"]
+    }
+  }
+}
