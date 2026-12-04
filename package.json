@@ -6,7 +6,8 @@
     "test:snippets": "node --env-file-if-exists=.env --test tests/snippets/run.mjs",
     "leak-check": "node --test .github/scripts/leak-check.mjs",
     "bundle": "tsx scripts/bundle-skill.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "update-mcp": "tsx scripts/update-mcp.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

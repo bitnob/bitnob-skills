@@ -1,6 +1,6 @@
 {
   "name": "bitnob",
-  "description": "The Bitnob skill: build integrations with the Bitnob API.",
+  "description": "The Bitnob skill and MCP server: build integrations with the Bitnob API.",
   "owner": {
     "name": "Bitnob",
     "url": "https://www.bitnob.com"
@@ -15,6 +15,16 @@
       "repository": "https://github.com/bitnob/bitnob-skills",
       "license": "MIT",
       "keywords": ["bitnob", "payments", "stablecoins", "payouts", "cards", "api"]
+    },
+    {
+      "name": "bitnob-mcp",
+      "source": "./plugins/bitnob-mcp",
+      "description": "A local MCP server for the Bitnob API: balances, transactions, exchange rates, payouts and more. Signs requests on your machine and is read-only by default. Needs BITNOB_CLIENT_ID and BITNOB_CLIENT_SECRET in your environment.",
+      "version": "0.1.0",
+      "homepage": "https://github.com/bitnob/bitnob-mcp",
+      "repository": "https://github.com/bitnob/bitnob-mcp",
+      "license": "MIT",
+      "keywords": ["bitnob", "mcp", "payments", "stablecoins", "payouts"]
     }
   ]
 }

@@ -21,6 +21,16 @@ From a terminal, the same with `claude plugin marketplace add bitnob/bitnob-skil
 
 To update later: `/plugin marketplace update bitnob`.
 
+### The Bitnob MCP server
+
+The same marketplace has a second plugin, `bitnob-mcp`, which gives Claude Code tools for the Bitnob API: balances, transactions, exchange rates, payouts and more. It runs on your machine and is read-only by default. Set `BITNOB_CLIENT_ID` and `BITNOB_CLIENT_SECRET` in your environment, then:
+
+```
+/plugin install bitnob-mcp@bitnob
+```
+
+See [plugins/bitnob-mcp](plugins/bitnob-mcp/README.md). The server itself is [bitnob/bitnob-mcp](https://github.com/bitnob/bitnob-mcp).
+
 ### Other AI coding tools
 
 Copy `skills/bitnob/` into the folder your tool reads skills from. For a project, that's usually `.claude/skills/bitnob/` in the project's root, or `~/.claude/skills/bitnob/` to use it in every project:
@@ -61,6 +71,8 @@ node --test .github/scripts/leak-check.mjs
 The snippet tests check that every code sample in `skills/bitnob/references/` matches a file in `tests/snippets/`, then run each file against the sandbox. Edit the file in `tests/snippets/` first, then paste it into the reference file. Locally, a language whose runtime isn't installed is skipped. In CI, it fails. Run `npm install` once first: the webhook test uses Express.
 
 Some tests spend sandbox funds on every run: the payout test sends 0.2 USDT, the stablecoin send test pays a fee of about 1 USDT (the amount comes back as a deposit), and the trading test buys 1 USDT with about ₦1,430. The card test costs $4 of USDC, so it only runs with `BITNOB_RUN_COSTLY=1`. Keep the sandbox balances topped up.
+
+To update the MCP server plugin to a new [bitnob-mcp release](https://github.com/bitnob/bitnob-mcp/releases), run `npm run update-mcp -- v0.1.0`. It downloads the release with the GitHub CLI, checks it against `SHA256SUMS` and its build attestation, then copies it into `plugins/bitnob-mcp/server/` and sets the plugin's version.
 
 ## License
 
